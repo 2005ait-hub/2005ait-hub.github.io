@@ -13,22 +13,30 @@ iframe{border:0;width:100%;height:100vh;height:100dvh;display:block}
 <body>
 <div id="msg">الرابط غير صحيح</div>
 <script>
-// قائمة التطبيقات — كل تطبيق في سطر:
-// الاسم_المختصر: ["اسم التطبيق", "رابط التطبيق"],
+// الروابط القديمة
 const APPS = {
   barcode:  ["طباعة الباركود", "https://script.google.com/macros/s/AKfycbzhP3bVzO8fVZljuBhy3tm3MtbgQunvnBjIjgSgz-5HPqmwVspimOV9iSgsyIIzB6wWjw/exec"],
   istithan: ["استئذان طالب", "https://script.google.com/macros/s/AKfycbwAwRccoiYt3pW6zGBECHUqQoKBQM9jqQ8TckeeCjgiF-OGa_yzJE1ixIb1R3keAf7sjA/exec"],
-  album:    ["ألبوم الصور", "ضع_الرابط_هنا"],
 };
 
 const params = new URLSearchParams(location.search);
-const app = APPS[params.get("app")];
-if (app) {
-  document.title = app[0];
-  params.delete("app");
+let name = "", url = "";
+
+const id = params.get("id");
+if (id && /^[A-Za-z0-9_-]{20,}$/.test(id)) {
+  url = "https://script.google.com/macros/s/" + id + "/exec";
+  name = params.get("t") || "";
+} else if (APPS[params.get("app")]) {
+  name = APPS[params.get("app")][0];
+  url = APPS[params.get("app")][1];
+}
+
+if (url) {
+  if (name) document.title = name;
+  ["id", "t", "app"].forEach(k => params.delete(k));
   const extra = params.toString();
   const f = document.createElement("iframe");
-  f.src = app[1] + (extra ? (app[1].includes("?") ? "&" : "?") + extra : "");
+  f.src = url + (extra ? "?" + extra : "");
   f.allow = "camera; microphone; geolocation; clipboard-read; clipboard-write; fullscreen; autoplay";
   f.allowFullscreen = true;
   document.body.appendChild(f);
