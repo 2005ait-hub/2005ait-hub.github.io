@@ -13,7 +13,8 @@ iframe{border:0;width:100%;height:100vh;height:100dvh;display:block}
 <body>
 <div id="msg">الرابط غير صحيح</div>
 <script>
-const params = new URLSearchParams(location.search);
+// الروابط التي يبنيها التطبيق قد تحمل «?» ثانية : تُعامل كـ «&»
+const params = new URLSearchParams(location.search.slice(1).replace(/\?/g, "&"));
 const id = params.get("id");
 
 if (id && /^[A-Za-z0-9_-]{20,}$/.test(id)) {
