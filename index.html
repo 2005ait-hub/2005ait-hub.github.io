@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تطبيقات المدرسة</title>
+<style>
+html,body{margin:0;height:100%;overflow:hidden;font-family:Tahoma,sans-serif}
+iframe{border:0;width:100%;height:100vh;height:100dvh;display:block}
+#msg{display:none;padding:40px;text-align:center;color:#555;font-size:18px}
+</style>
+</head>
+<body>
+<div id="msg">الرابط غير صحيح</div>
+<script>
+// قائمة التطبيقات — كل تطبيق في سطر:
+// الاسم_المختصر: ["اسم التطبيق", "رابط التطبيق"],
+const APPS = {
+  istithan: ["تطبيق الاستئذان", "ضع_الرابط_هنا"],
+  album:    ["ألبوم الصور", "ضع_الرابط_هنا"],
+};
+
+const params = new URLSearchParams(location.search);
+const app = APPS[params.get("app")];
+if (app) {
+  document.title = app[0];
+  params.delete("app");
+  const extra = params.toString();
+  const f = document.createElement("iframe");
+  f.src = app[1] + (extra ? (app[1].includes("?") ? "&" : "?") + extra : "");
+  f.allow = "camera; microphone; geolocation; clipboard-read; clipboard-write; fullscreen; autoplay";
+  f.allowFullscreen = true;
+  document.body.appendChild(f);
+} else {
+  document.getElementById("msg").style.display = "block";
+}
+</script>
+</body>
+</html>
